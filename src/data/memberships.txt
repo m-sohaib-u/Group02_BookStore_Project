@@ -1,0 +1,10 @@
+7001|Ayesha Malik|10|1
+7002|Hamza Rauf|7|1
+7003|Sara Ahmed|5|1
+7004|Usman Tariq|10|1
+7005|Noor Fatima|5|1
+7006|Hassan Ali|7|1
+7007|Maham Khalid|10|1
+7008|Bilal Shah|5|1
+7009|Zainab Iqbal|7|1
+7010|Ali Raza|5|1

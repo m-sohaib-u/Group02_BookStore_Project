@@ -1,0 +1,14 @@
+F|1001|The Silent Patient|Alex Michaelides|Psychological Thriller|1800|4|501
+F|1002|The Alchemist|Paulo Coelho|Literary Fiction|1500|3|501
+F|1003|A Thousand Splendid Suns|Khaled Hosseini|Historical Fiction|1650|8|501
+A|2001|Thomas Calculus|George B. Thomas|Mathematics|4500|2|502
+A|2002|C++ Primer|Stanley Lippman|Programming|3800|8|502
+A|2003|Artificial Intelligence A Modern Approach|Stuart Russell|Artificial Intelligence|5200|5|502
+A|2004|Discrete Mathematics|Kenneth Rosen|Mathematics|2800|7|502
+C|3001|Charlotte's Web|E. B. White|Ages 8-12|1200|12|503
+C|3002|The Gruffalo|Julia Donaldson|Ages 4-8|950|8|503
+C|3003|Matilda|Roald Dahl|Ages 8-12|1100|10|503
+S|4001|A4 Notebook|Campus Stationers|Office|220|20|504
+S|4002|Blue Pen Pack|Dollar Stationery|Office|180|5|504
+S|4003|Graph Paper Pad|Campus Stationers|Office|250|10|504
+S|4004|Highlighter Set|Dollar Stationery|Office|350|16|504

@@ -1,0 +1,34 @@
+digraph G {
+  graph [rankdir=TB, splines=ortho, nodesep=0.28, ranksep=0.45, bgcolor="white", pad=0.25, fontname="Arial", labelloc=t, label="BOOK STORE INVENTORY & SALES MANAGEMENT - UML CLASS OVERVIEW", fontsize=17];
+  node [shape=record, style="rounded,filled", fillcolor="#F4F7FB", color="#29466D", fontname="Arial", fontsize=10, margin="0.10,0.07"];
+  edge [color="#465A75", fontname="Arial", fontsize=9, arrowsize=0.75];
+  Product [label="{«abstract» Product| - id, title, price\l - stock, supplierId, unitsSold\l| + category() = 0\l + clone() = 0\l + addStock() / removeStock()\l + operator eq / operator lt / stream output\l}", fillcolor="#DCE8F5"];
+  Book [label="{Book| - author\l| + getAuthor()\l}"];
+  Fiction [label="{FictionBook| - genre\l| + category()\l + toRecord()\l}"];
+  Academic [label="{AcademicBook| - subject\l| + category()\l + toRecord()\l}"];
+  Children [label="{ChildrenBook| - ageGroup\l| + category()\l + toRecord()\l}"];
+  Stationery [label="{StationeryItem| - brand\l| + category()\l + toRecord()\l}"];
+  Supplier [label="{Supplier| - id, name, phone\l - payableBalance\l| + addPayable()\l + makePayment()\l}"];
+  POLine [label="{PurchaseOrderLine| - productId, quantity\l - unitCost\l| + lineTotal()\l}"];
+  PO [label="{PurchaseOrder| - id, supplierId, date\l - received, lines\l| + addLine()\l + markReceived()\l + total()\l}"];
+  Member [label="{MembershipCard| - memberId, name\l - discountPercent, active\l| + getDiscountRate()\l}"];
+  SaleItem [label="{SaleItem| - productId, title\l - unitPrice, quantity\l| + subtotal()\l}"];
+  Sale [label="{Sale| - id, date, memberId\l - discountRate, items\l| + operator+=()\l + grossTotal() / netTotal()\l + toRecord() / receipt output\l}"];
+  Return [label="{SalesReturn| - id, saleId, date\l - amount\l}"];
+  Payment [label="{SupplierPayment| - id, supplierId, date\l - amount, note\l}"];
+  Store [label="{StoreSystem| - products, suppliers\l - purchaseOrders, memberships\l - sales, returns, payments\l| + load() / save()\l + checkout() / processFullReturn()\l + receivePurchaseOrder()\l + runSmartReorder()\l}", fillcolor="#E7F1E5"];
+  Exception [label="{StoreException| - message\l| + what()\l}", fillcolor="#FFF1D6"];
+  Reorder [label="{ReorderSuggestion| + productId, unitsPerDay\l + daysRemaining, slowMover\l + suggestedQuantity\l}"];
+  Product -> Book [arrowhead=empty, label="inherits"];
+  Book -> Fiction [arrowhead=empty]; Book -> Academic [arrowhead=empty]; Book -> Children [arrowhead=empty];
+  Product -> Stationery [arrowhead=empty];
+  PO -> POLine [dir=both, arrowtail=diamond, arrowhead=none, label="composition"];
+  Sale -> SaleItem [dir=both, arrowtail=diamond, arrowhead=none, label="composition"];
+  Store -> Product [arrowhead=odiamond, label="inventory"];
+  Store -> Supplier [arrowhead=odiamond]; Store -> PO [arrowhead=odiamond];
+  Store -> Member [arrowhead=odiamond]; Store -> Sale [arrowhead=odiamond];
+  Store -> Return [arrowhead=odiamond]; Store -> Payment [arrowhead=odiamond];
+  PO -> Supplier [style=dashed, arrowhead=vee]; POLine -> Product [style=dashed, arrowhead=vee];
+  SaleItem -> Product [style=dashed, arrowhead=vee]; Sale -> Member [style=dashed, arrowhead=vee];
+  Store -> Exception [style=dashed, arrowhead=vee]; Store -> Reorder [style=dashed, arrowhead=vee];
+}

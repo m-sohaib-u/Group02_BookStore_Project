@@ -1,0 +1,103 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+abstract class Product {
+ -id_: int
+ -title_: string
+ -price_: double
+ -stock_: int
+ -supplierId_: int
+ -unitsSold_: int
+ {static} -nextId_: int
+ +category(): string
+ +extraDetail(): string
+ +clone(): unique_ptr<Product>
+ +toRecord(): string
+ +addStock(quantity: int): void
+ +removeStock(quantity: int): void
+ +recordSale(quantity: int): void
+ +operator==(other): bool
+ +operator<(other): bool
+}
+abstract class Book {
+ -author_: string
+ +getAuthor(): string
+}
+class FictionBook { -genre_: string }
+class AcademicBook { -subject_: string }
+class ChildrenBook { -ageGroup_: string }
+class StationeryItem { -brand_: string }
+class Supplier {
+ -id_: int
+ -name_: string
+ -phone_: string
+ -payableBalance_: double
+ +addPayable(amount): void
+ +makePayment(amount): void
+}
+class PurchaseOrder {
+ -id_: int
+ -supplierId_: int
+ -date_: string
+ -received_: bool
+ -lines_: vector<PurchaseOrderLine>
+ +addLine(line): void
+ +markReceived(): void
+ +total(): double
+}
+class PurchaseOrderLine { -productId_: int; -quantity_: int; -unitCost_: double }
+class MembershipCard { -memberId_: int; -name_: string; -discountPercent_: double; -active_: bool }
+class Sale {
+ -id_: int
+ -date_: string
+ -memberId_: int
+ -discountRate_: double
+ -items_: vector<SaleItem>
+ {static} -nextId_: int
+ +operator+=(item): Sale&
+ +grossTotal(): double
+ +netTotal(): double
+ +toRecord(): string
+}
+class SaleItem { -productId_: int; -title_: string; -unitPrice_: double; -quantity_: int }
+class SalesReturn { -id_: int; -saleId_: int; -date_: string; -amount_: double }
+class SupplierPayment { -id_: int; -supplierId_: int; -date_: string; -amount_: double; -note_: string }
+class StoreSystem {
+ -products_: vector<unique_ptr<Product>>
+ -suppliers_: vector<Supplier>
+ -purchaseOrders_: vector<PurchaseOrder>
+ -memberships_: vector<MembershipCard>
+ -sales_: vector<Sale>
+ -returns_: vector<SalesReturn>
+ -payments_: vector<SupplierPayment>
+ +load(): void
+ +save(): void
+ +checkout(items, memberId, date): Sale
+ +processFullReturn(saleId, date): void
+ +receivePurchaseOrder(id): void
+ +runSmartReorder(date): vector<ReorderSuggestion>
+}
+class StoreException { -message_: string; +what(): const char* }
+class ReorderSuggestion { +productId: int; +unitsPerDay: double; +daysRemaining: double; +slowMover: bool; +suggestedQuantity: int }
+
+Product <|-- Book
+Book <|-- FictionBook
+Book <|-- AcademicBook
+Book <|-- ChildrenBook
+Product <|-- StationeryItem
+PurchaseOrder *-- "1..*" PurchaseOrderLine
+Sale *-- "1..*" SaleItem
+StoreSystem o-- "0..*" Product
+StoreSystem o-- "0..*" Supplier
+StoreSystem o-- "0..*" PurchaseOrder
+StoreSystem o-- "0..*" MembershipCard
+StoreSystem o-- "0..*" Sale
+StoreSystem o-- "0..*" SalesReturn
+StoreSystem o-- "0..*" SupplierPayment
+StoreSystem ..> StoreException
+StoreSystem ..> ReorderSuggestion
+Sale ..> MembershipCard
+PurchaseOrder ..> Supplier
+PurchaseOrderLine ..> Product
+SaleItem ..> Product
+@enduml
